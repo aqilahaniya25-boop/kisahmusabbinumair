@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ketauladanan Mus'ab bin Umair</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Playfair+Display:wght@700;900&display=swap"
+    rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+    }
+
+    body {
+      overflow-x: hidden;
+      background: linear-gradient(135deg, #ffdff0, #e8ffe9, #fff7c7);
+      color: #6b6b8f;
+    }
+
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: translateX(80px) scale(.98);
+      filter: blur(8px);
+      transition:
+        transform .7s cubic-bezier(.22, 1, .36, 1),
+        opacity .5s ease,
+        filter .5s ease;
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+      filter: blur(0);
+      z-index: 5;
+    }
+
+    .slide.exit {
+      opacity: 0;
+      transform: translateX(-60px) scale(.96);
+      filter: blur(6px);
+    }
+
+    .slide-wrapper {
+      position: relative;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .moon {
+      position: fixed;
+      top: 60px;
+      right: 60px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff, #f3f3f3);
+      box-shadow:
+        0 0 80px rgba(255, 255, 255, .9),
+        0 0 140px rgba(200, 180, 255, .4);
+    }
+
+    .star {
+      position: fixed;
+      width: 2px;
+      height: 8px;
+      background: white;
+      border-radius: 50%;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(120vh) translateX(40px);
+      }
+    }
+
+    .shooting-star {
+      position: fixed;
+      width: 120px;
+      height: 2px;
+      background: linear-gradient(90deg, white, transparent);
+      transform: rotate(25deg);
+      animation: shoot 4s linear;
+    }
+
+    @keyframes shoot {
+      0% {
+        transform: translate(-10vw, -10vh) rotate(25deg);
+        opacity: 0
+      }
+
+      10% {
+        opacity: 1
+      }
+
+      100% {
+        transform: translate(120vw, 120vh) rotate(25deg);
+        opacity: 0
+      }
+    }
+
+    #cover {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .cover-box {
+      background: rgba(255, 255, 255, .55);
+      backdrop-filter: blur(25px);
+      padding: 55px 40px;
+      border-radius: 34px;
+      text-align: center;
+      box-shadow: 0 30px 80px rgba(160, 140, 255, .25);
+      animation: fadeZoom 1s ease;
+    }
+
+    @keyframes fadeZoom {
+      from {
+        opacity: 0;
+        transform: scale(.8)
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1)
+      }
+    }
+
+    .start-btn {
+      margin-top: 25px;
+      padding: 20px;
+      width: 90%;
+      max-width: 380px;
+      border: none;
+      border-radius: 60px;
+      font-size: 22px;
+      background: linear-gradient(135deg, #ffd9ef, #fff3a6);
+      box-shadow: 0 20px 60px rgba(170, 140, 255, .45);
+      cursor: pointer;
+      transition: .35s;
+    }
+
+    .start-btn:hover {
+      transform: scale(1.06);
+    }
+
+    .identity-box {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .identity-box input {
+      width: 90%;
+      max-width: 380px;
+      padding: 14px 18px;
+      border-radius: 30px;
+      border: none;
+      outline: none;
+      background: rgba(255, 255, 255, .65);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 25px rgba(170, 150, 255, .25);
+      text-align: center;
+    }
+
+    #main {
+      padding: 25px;
+      text-align: center;
+    }
+
+    .read-box {
+      margin: 20px auto;
+      max-width: 420px;
+      padding: 14px 20px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, .7);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 15px 40px rgba(160, 140, 255, .35);
+      animation: floatBox 4s ease-in-out infinite;
+    }
+
+    @keyframes floatBox {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-6px)
+      }
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      display: grid;
+      gap: 18px;
+    }
+
+    @media(min-width:600px) {
+      .container {
+        grid-template-columns: 1fr 1fr
+      }
+    }
+
+    .point {
+      padding: 20px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, .75);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 15px 35px rgba(170, 150, 255, .25);
+      cursor: pointer;
+      transition: .35s;
+    }
+
+    .point:hover {
+      transform: translateY(-6px) scale(1.03);
+    }
+
+    #detailPage {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #fff6fb, #eef6ff);
+    }
+
+    .detail-box {
+      max-width: 500px;
+      background: rgba(255, 255, 255, .8);
+      backdrop-filter: blur(18px);
+      padding: 30px;
+      border-radius: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, .2);
+    }
+
+    .back-btn {
+      margin-top: 20px;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 25px;
+      background: #fff0c2;
+      cursor: pointer;
+    }
+
+    .sound-btn {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      padding: 12px 16px;
+      border-radius: 30px;
+      background: rgba(255, 255, 255, .7);
+      backdrop-filter: blur(10px);
+      cursor: pointer;
+      z-index: 999;
+    }
+
+    .shooting-star {
+      position: fixed;
+      width: 140px;
+      height: 2px;
+      background: linear-gradient(90deg, #fff, transparent);
+      border-radius: 50px;
+      pointer-events: none;
+      transform: rotate(25deg);
+      animation: shoot 3.5s linear forwards;
+      filter: drop-shadow(0 0 6px white);
+    }
+
+    @keyframes shoot {
+      0% {
+        transform: translate(-10vw, -10vh) rotate(25deg);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 1;
+      }
+
+      100% {
+        transform: translate(120vw, 120vh) rotate(25deg);
+        opacity: 0;
+      }
+    }
+
+    /* ==================================
+   MOON CRESCENT — CINEMATIC UPGRADE
+   ================================== */
+
+    .moon-crescent {
+      position: fixed;
+      top: 60px;
+      right: 60px;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+
+      /* WARNA LEBIH BANYAK */
+      background:
+        radial-gradient(circle at 30% 30%,
+          #ffffff 0%,
+          #fff6cc 25%,
+          #ffe3a3 45%,
+          #ffd9ef 70%,
+          #f1f1f1 100%);
+
+      /* SHADOW & GLOW LEBIH DALAM */
+      box-shadow:
+        0 0 25px rgba(255, 255, 255, .9),
+        0 0 60px rgba(255, 230, 150, .6),
+        0 0 120px rgba(200, 180, 255, .45),
+        inset -15px -15px 30px rgba(0, 0, 0, .08);
+
+      filter: blur(.3px) drop-shadow(0 20px 50px rgba(180, 160, 255, .35));
+
+      animation: moonFloatPro 7s ease-in-out infinite;
+    }
+
+    /* BENTUK SABIT */
+    .moon-crescent::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+
+      /* warna langit kamu */
+      background: linear-gradient(135deg, #9e0e5b, #e8ffe9, #fff7c7);
+
+      transform: translateX(28px) translateY(-6px);
+      filter: blur(1px);
+    }
+
+    /* GERAK CINEMATIC */
+    @keyframes moonFloatPro {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(0deg) scale(1);
+      }
+
+      50% {
+        transform: translateY(-14px) rotate(4deg) scale(1.03);
+      }
+
+    }
+
+    /* ====== FLOWER CONTAINER ====== */
+    .flowers {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    /* ====== FLOWER STYLE ====== */
+    .flowers .flower {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: radial-gradient(circle,
+          #fff 0%,
+          #ffd700 30%,
+          #ff9ff3 60%,
+          transparent 80%);
+      border-radius: 50%;
+      filter: blur(1.5px);
+      box-shadow:
+        0 0 10px rgba(255, 215, 0, 0.8),
+        0 0 25px rgba(255, 105, 180, 0.6);
+      animation: flowerFall linear infinite;
+    }
+
+    /* =========================
+   FINAL BOSS FLOWER SYSTEM
+=========================*/
+
+    .flower-scene {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* BASE FLOWER */
+    .flower {
+      position: absolute;
+      top: -10vh;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      filter: blur(1.6px);
+      animation: fall linear infinite;
+    }
+
+    /* WARNA CINEMATIC */
+    .layer1 {
+      left: 5%;
+      background: radial-gradient(circle, #fff, #ffd700, #ff9ff3, transparent);
+      box-shadow: 0 0 15px #ffd700, 0 0 40px #ff9ff3;
+      animation-duration: 12s;
+    }
+
+    .layer2 {
+      left: 20%;
+      background: radial-gradient(circle, #fff, #7df9ff, #a29bfe, transparent);
+      box-shadow: 0 0 15px #7df9ff, 0 0 35px #a29bfe;
+      animation-duration: 16s;
+    }
+
+    .layer3 {
+      left: 40%;
+      background: radial-gradient(circle, #fff, #ff7675, #fd79a8, transparent);
+      box-shadow: 0 0 15px #ff7675, 0 0 35px #fd79a8;
+      animation-duration: 14s;
+    }
+
+    .layer4 {
+      left: 60%;
+      background: radial-gradient(circle, #fff, #55efc4, #81ecec, transparent);
+      box-shadow: 0 0 15px #55efc4, 0 0 35px #81ecec;
+      animation-duration: 18s;
+    }
+
+    .layer5 {
+      left: 75%;
+      background: radial-gradient(circle, #fff, #ffeaa7, #fab1a0, transparent);
+      box-shadow: 0 0 15px #ffeaa7, 0 0 35px #fab1a0;
+      animation-duration: 15s;
+    }
+
+    .layer6 {
+      left: 90%;
+      background: radial-gradient(circle, #fff, #74b9ff, #6c5ce7, transparent);
+      box-shadow: 0 0 15px #74b9ff, 0 0 35px #6c5ce7;
+      animation-duration: 20s;
+    }
+
+    /* GERAK FINAL BOSS (parallax + goyang) */
+
+    /* =========================
+   CINEMATIC BLUR MOON
+=========================*/
+
+    .moon-crescent {
+      position: fixed;
+      top: 60px;
+      right: 80px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+
+      /* warna bulan */
+      background: radial-gradient(circle at 30% 30%,
+          #fff 0%,
+          #fff7cc 40%,
+          #ffd700 70%,
+          transparent 75%);
+
+      /* efek bulan sabit */
+      box-shadow:
+        0 0 25px rgba(255, 215, 0, .7),
+        0 0 80px rgba(255, 215, 0, .35),
+        inset -35px 0 0 rgba(0, 0, 0, .85);
+
+      filter: blur(1.4px);
+      opacity: .85;
+
+      animation: moonFloat 10s ease-in-out infinite;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* GERAK PELAN CINEMATIC */
+    @keyframes moonFloat {
+      0% {
+        transform: translateY(0px) translateX(0px) scale(1);
+      }
+
+      50% {
+        transform: translateY(-18px) translateX(-10px) scale(1.04);
+      }
+
+      100% {
+        transform: translateY(0px) translateX(0px) scale(1);
+      }
+    }
+
+    /* HP Friendly */
+    @media(max-width:600px) {
+      .moon-crescent {
+        width: 90px;
+        height: 90px;
+        right: 20px;
+        top: 40px;
+        filter: blur(1px);
+      }
+    }
+
+    /* =========================
+   HIKMAH BOX — TAMBAHAN SAJA
+=========================*/
+    .hikmah-box {
+      width: 80%;
+      /* tambah ini biar benar-benar ketengah */
+      max-width: 80%;
+      margin: 20px auto;
+      /* auto kiri kanan = center */
+      padding: 18px 24px;
+      border-radius: 24px;
+      text-align: center;
+      display: block;
+      /* pastikan dia block element */
+
+      background: rgba(178, 59, 160, 0.75);
+      backdrop-filter: blur(14px);
+
+      box-shadow:
+        0 15px 35px rgba(180, 205, 57, 0.25),
+        0 0 20px rgba(158, 137, 20, 0.25);
+
+      animation: hikmahFloat 5s ease-in-out infinite;
+      transition: transform .35s ease, box-shadow .35s ease;
+    }
+
+
+    .hikmah-box:hover {
+      transform: translateY(-6px) scale(1.03);
+      box-shadow:
+        0 20px 45px rgba(170, 150, 255, .35),
+        0 0 30px rgba(255, 215, 0, .45);
+    }
+
+    @keyframes hikmahFloat {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    /* =========================
+   UNDER THE SEA THEME ONLY
+   (TANPA UBAH STRUKTUR)
+========================= */
+
+    /* BACKGROUND LAUT */
+    body {
+      background:
+        radial-gradient(circle at 20% 10%, rgba(255, 255, 255, .15), transparent 40%),
+        linear-gradient(to bottom,
+          #001d3d 0%,
+          #003566 25%,
+          #0077b6 55%,
+          #00b4d8 80%,
+          #48cae4 100%);
+      color: #e0fbfc;
+    }
+
+    /* BULAN → GELEMBUNG BESAR */
+    .moon {
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255, 255, 255, .9), rgba(160, 230, 255, .2));
+      box-shadow:
+        0 0 40px rgba(160, 231, 255, .8),
+        0 0 120px rgba(0, 180, 216, .5),
+        inset -12px -12px 25px rgba(0, 0, 0, .1);
+      backdrop-filter: blur(2px);
+    }
+
+    /* BINTANG → GELEMBUNG KECIL NAIK */
+    .star {
+      width: 6px;
+      height: 6px;
+      background: #caf0f8;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #caf0f8;
+      animation: bubbleUp linear infinite;
+    }
+
+    @keyframes bubbleUp {
+      from {
+        transform: translateY(120vh);
+      }
+
+      to {
+        transform: translateY(-10vh);
+      }
+    }
+
+    /* SHOOTING STAR → IKAN BERENANG */
+    .shooting-star {
+      width: 60px;
+      height: 28px;
+      border-radius: 40px;
+      background: linear-gradient(90deg, #ffafcc, #ffd6a5, #cdb4db);
+      box-shadow: 0 0 12px rgba(255, 200, 255, .6);
+      animation: swim 7s linear forwards;
+    }
+
+    @keyframes swim {
+      0% {
+        transform: translate(-10vw, 30vh) rotate(0deg);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 1;
+      }
+
+      100% {
+        transform: translate(120vw, 45vh) rotate(0deg);
+        opacity: 0;
+      }
+    }
+
+    /* FLOWER → RUMPUT LAUT */
+    .flower {
+      width: 8px;
+      height: 70px;
+      border-radius: 20px;
+      background: linear-gradient(#2a9d8f, #52b788);
+      filter: blur(.5px);
+      animation: seaweed 4s ease-in-out infinite;
+    }
+
+    @keyframes seaweed {
+
+      0%,
+      100% {
+        transform: rotate(-6deg);
+      }
+
+      50% {
+        transform: rotate(6deg);
+      }
+    }
+
+    /* BOX JADI WARNA AIR */
+    .cover-box,
+    .point,
+    .detail-box,
+    .read-box,
+    .hikmah-box {
+      background: rgba(0, 119, 182, .45) !important;
+      backdrop-filter: blur(18px);
+      color: white;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .3);
+    }
+
+    h1,
+    h2 {
+      background: linear-gradient(135deg, #caf0f8, #90e0ef, #48cae4);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+
+    /* EFEK AIR BERGERAK */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        repeating-linear-gradient(120deg,
+          rgba(255, 255, 255, .04) 0px,
+          rgba(255, 255, 255, .04) 2px,
+          transparent 3px,
+          transparent 8px);
+      animation: waterMove 8s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes waterMove {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(200px);
+      }
+    }
+
+
+    /* LAUT DALAM BERLAPIS */
+    body {
+      background:
+        radial-gradient(circle at 20% 10%, rgba(255, 255, 255, .12), transparent 35%),
+        radial-gradient(circle at 80% 20%, rgba(0, 180, 216, .15), transparent 40%),
+        linear-gradient(to bottom,
+          #000814 0%,
+          #001d3d 25%,
+          #003566 45%,
+          #005f73 65%,
+          #0a9396 85%,
+          #94d2bd 100%);
+      color: #e6fbff;
+    }
+
+    /* EFEK AIR BERGERAK HALUS */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        repeating-linear-gradient(115deg,
+          rgba(255, 255, 255, .05) 0px,
+          rgba(255, 255, 255, .05) 2px,
+          transparent 3px,
+          transparent 9px);
+      animation: waterFlow 12s linear infinite;
+      opacity: .5;
+      pointer-events: none;
+    }
+
+    @keyframes waterFlow {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(300px);
+      }
+    }
+
+    /* BULAN → GELEMBUNG CAHAYA BESAR */
+    .moon {
+      background:
+        radial-gradient(circle at 35% 30%,
+          rgba(255, 255, 255, .95),
+          rgba(180, 240, 255, .4),
+          rgba(0, 180, 216, .15));
+      box-shadow:
+        0 0 60px rgba(160, 231, 255, .9),
+        0 0 140px rgba(0, 180, 216, .7),
+        0 0 220px rgba(0, 119, 182, .6),
+        inset -20px -20px 35px rgba(0, 0, 0, .15);
+      animation: floatBubble 7s ease-in-out infinite;
+    }
+
+    @keyframes floatBubble {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-18px);
+      }
+    }
+
+    /* GELEMBUNG KECIL NAIK */
+    .star {
+      width: 7px;
+      height: 7px;
+      background: #caf0f8;
+      border-radius: 50%;
+      box-shadow:
+        0 0 10px #caf0f8,
+        0 0 25px #90e0ef;
+      animation: bubbleRise linear infinite;
+    }
+
+    @keyframes bubbleRise {
+      from {
+        transform: translateY(120vh) scale(.8);
+        opacity: .4;
+      }
+
+      to {
+        transform: translateY(-10vh) scale(1.3);
+        opacity: 1;
+      }
+    }
+
+    /* IKAN BERENANG */
+    .shooting-star {
+      width: 70px;
+      height: 30px;
+      border-radius: 60px;
+      background:
+        linear-gradient(90deg, #ffafcc, #ffd6a5, #bde0fe, #cdb4db);
+      box-shadow:
+        0 0 14px rgba(255, 200, 255, .7),
+        0 0 35px rgba(180, 240, 255, .5);
+      animation: swimFish 8s linear forwards;
+    }
+
+    @keyframes swimFish {
+      0% {
+        transform: translate(-10vw, 25vh) scale(.8);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 1;
+      }
+
+      100% {
+        transform: translate(120vw, 45vh) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    /* RUMPUT LAUT BERGOYANG */
+    .flower {
+      width: 10px;
+      height: 80px;
+      border-radius: 20px;
+      background:
+        linear-gradient(#2a9d8f, #52b788, #95d5b2);
+      box-shadow: 0 0 10px rgba(0, 255, 200, .3);
+      animation: seaweedMove 4s ease-in-out infinite;
+    }
+
+    @keyframes seaweedMove {
+
+      0%,
+      100% {
+        transform: rotate(-7deg);
+      }
+
+      50% {
+        transform: rotate(7deg);
+      }
+    }
+
+    /* BOX SEPERTI KACA DI DALAM AIR */
+    .cover-box,
+    .point,
+    .detail-box,
+    .read-box,
+    .hikmah-box {
+      background: rgba(0, 119, 182, .35) !important;
+      backdrop-filter: blur(25px);
+      border: 1px solid rgba(255, 255, 255, .15);
+      box-shadow:
+        0 20px 60px rgba(0, 0, 0, .4),
+        inset 0 0 25px rgba(255, 255, 255, .05);
+      color: white;
+    }
+
+
+    /* EFEK CAHAYA DARI ATAS AIR */
+    body::after {
+      content: "";
+      position: fixed;
+      top: -20%;
+      left: -20%;
+      width: 140%;
+      height: 60%;
+      background:
+        radial-gradient(circle,
+          rgba(255, 255, 255, .18),
+          transparent 70%);
+      filter: blur(60px);
+      animation: lightMove 9s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes lightMove {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(30px);
+      }
+    }
+
+
+    body {
+      background:
+        radial-gradient(1200px 500px at 50% -10%, rgba(255, 255, 255, .12), transparent 60%),
+        radial-gradient(900px 600px at 110% 10%, rgba(0, 180, 216, .18), transparent 55%),
+        linear-gradient(to bottom,
+          #000814 0%,
+          #001d3d 18%,
+          #003566 38%,
+          #005f73 60%,
+          #0a9396 78%,
+          #94d2bd 100%);
+      color: #e6fbff;
+    }
+
+    /* CAUSTICS (PANTULAN AIR) BERGERAK HALUS */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -10% -10% -10% -10%;
+      background:
+        radial-gradient(120px 60px at 10% 20%, rgba(255, 255, 255, .08), transparent 70%),
+        radial-gradient(160px 70px at 70% 10%, rgba(255, 255, 255, .06), transparent 70%),
+        radial-gradient(140px 70px at 40% 30%, rgba(255, 255, 255, .05), transparent 70%),
+        repeating-linear-gradient(115deg,
+          rgba(255, 255, 255, .04) 0px,
+          rgba(255, 255, 255, .04) 2px,
+          transparent 3px,
+          transparent 10px);
+      filter: blur(6px);
+      opacity: .65;
+      animation: causticDrift 18s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes causticDrift {
+      0% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+
+      50% {
+        transform: translate3d(40px, 20px, 0) scale(1.02);
+      }
+
+      100% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    /* CAHAYA DARI PERMUKAAN AIR */
+    body::after {
+      content: "";
+      position: fixed;
+      top: -25%;
+      left: -10%;
+      width: 120%;
+      height: 60%;
+      background:
+        radial-gradient(60% 40% at 50% 0%,
+          rgba(255, 255, 255, .18),
+          rgba(255, 255, 255, .06) 40%,
+          transparent 70%);
+      filter: blur(60px);
+      animation: surfaceLight 10s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes surfaceLight {
+
+      0%,
+      100% {
+        transform: translateY(0);
+        opacity: .7;
+      }
+
+      50% {
+        transform: translateY(30px);
+        opacity: .9;
+      }
+    }
+
+    /* GELEMBUNG BESAR (REPLACE MOON) — GLOW LEBIH DALAM */
+    .moon {
+      background:
+        radial-gradient(circle at 35% 30%,
+          rgba(255, 255, 255, .95) 0%,
+          rgba(180, 240, 255, .5) 30%,
+          rgba(0, 180, 216, .22) 55%,
+          rgba(0, 0, 0, 0) 70%);
+      box-shadow:
+        0 0 60px rgba(160, 231, 255, .9),
+        0 0 140px rgba(0, 180, 216, .75),
+        0 0 240px rgba(0, 119, 182, .6),
+        inset -24px -24px 40px rgba(0, 0, 0, .18),
+        inset 8px 8px 18px rgba(255, 255, 255, .25);
+      border: 1px solid rgba(255, 255, 255, .25);
+      animation: floatBubblePro 9s ease-in-out infinite;
+    }
+
+    @keyframes floatBubblePro {
+
+      0%,
+      100% {
+        transform: translateY(0) translateX(0) scale(1);
+      }
+
+      50% {
+        transform: translateY(-20px) translateX(-8px) scale(1.03);
+      }
+    }
+
+    /* GELEMBUNG KECIL — PARALLAX + SPARKLE */
+    .star {
+      width: 7px;
+      height: 7px;
+      background: #caf0f8;
+      border-radius: 50%;
+      box-shadow:
+        0 0 10px #caf0f8,
+        0 0 26px #90e0ef,
+        inset 0 0 6px rgba(255, 255, 255, .8);
+      opacity: .85;
+      animation: bubbleRisePro linear infinite, bubbleSway 4s ease-in-out infinite;
+    }
+
+    @keyframes bubbleRisePro {
+      from {
+        transform: translateY(120vh) scale(.8);
+        opacity: .4;
+      }
+
+      60% {
+        opacity: .95;
+      }
+
+      to {
+        transform: translateY(-12vh) scale(1.25);
+        opacity: 0;
+      }
+    }
+
+    @keyframes bubbleSway {
+
+      0%,
+      100% {
+        margin-left: 0;
+      }
+
+      50% {
+        margin-left: 8px;
+      }
+    }
+
+    /* IKAN — GLOW LEBIH NATURAL + TAIL ILLUSION */
+    .shooting-star {
+      width: 80px;
+      height: 30px;
+      border-radius: 60px;
+      background:
+        linear-gradient(90deg, #ffd6a5, #ffafcc, #bde0fe, #cdb4db);
+      box-shadow:
+        0 0 16px rgba(255, 200, 255, .7),
+        0 0 40px rgba(180, 240, 255, .55);
+      position: fixed;
+      overflow: visible;
+      animation: swimFishPro 9s linear forwards;
+    }
+
+    .shooting-star::after {
+      content: "";
+      position: absolute;
+      right: -22px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 8px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, .5), transparent);
+      filter: blur(2px);
+    }
+
+    @keyframes swimFishPro {
+      0% {
+        transform: translate(-12vw, 22vh) scale(.85) rotate(0deg);
+        opacity: 0;
+      }
+
+      8% {
+        opacity: 1;
+      }
+
+      100% {
+        transform: translate(120vw, 48vh) scale(1.1) rotate(0deg);
+        opacity: 0;
+      }
+    }
+
+    /* RUMPUT LAUT — DEPTH + PARALLAX FEEL */
+    .flower {
+      width: 12px;
+      height: 90px;
+      border-radius: 20px;
+      background:
+        linear-gradient(#2a9d8f, #52b788, #95d5b2);
+      box-shadow:
+        0 0 10px rgba(0, 255, 200, .35),
+        inset 0 0 8px rgba(255, 255, 255, .15);
+      animation: seaweedMovePro 5s ease-in-out infinite;
+    }
+
+    @keyframes seaweedMovePro {
+
+      0%,
+      100% {
+        transform: rotate(-8deg) translateY(0);
+      }
+
+      50% {
+        transform: rotate(8deg) translateY(-6px);
+      }
+    }
+
+
+
+
+    /* TOMBOL — WATERY HOVER */
+    .start-btn,
+    .back-btn,
+    .sound-btn {
+      background: linear-gradient(135deg, #90e0ef, #caf0f8);
+      border: 1px solid rgba(255, 255, 255, .35);
+      box-shadow:
+        0 10px 30px rgba(0, 0, 0, .25),
+        inset 0 0 12px rgba(255, 255, 255, .4);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .start-btn:hover,
+    .back-btn:hover,
+    .sound-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow:
+        0 18px 45px #0753a0,
+        inset 0 0 16px rgba(255, 255, 255, .5);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="flower-scene">
+    <div class="flower layer1"></div>
+    <div class="flower layer2"></div>
+    <div class="flower layer3"></div>
+    <div class="flower layer4"></div>
+    <div class="flower layer5"></div>
+    <div class="flower layer6"></div>
+
+  </div>
+
+  <div class="moon"></div>
+
+  <audio id="music" loop>
+    <source src="intro.mp3" type="audio/mp3">
+  </audio>
+
+  <div class="slide-wrapper">
+
+    <section id="cover" class="slide active">
+      <div class="cover-box">
+        <h1>Kisah Inspiratif Sahabat Nabi</h1>
+        <h1>Ketauladanan<br>Mus'ab bin Umair</h1>
+
+        <div class="identity-box">
+          <input placeholder=" Aqila Haniya ">
+          <input placeholder=" Ardila Cetta Raniah ">
+          <input placeholder=" 9.7 Digital ">
+          <input placeholder="Tugas Kokurikuler">
+        </div>
+
+        <button class="start-btn" onclick="goSlide(1)">Mulai</button>
+      </div>
+    </section>
+
+    <section id="main" class="slide">
+      <h1> 10 Ketauladanan Mus'ab bin Umair </h1>
+
+      <div class="read-box">
+        Klik untuk membaca lebih lengkap
+      </div>
+
+
+      <br>
+
+      <div class="container">
+        <div class="point"
+          onclick="openDetail('Mus’ab bin Umair dikenal sebagai salah satu pemuda paling kaya dan terpandang di Mekah. Ia terbiasa hidup mewah, memakai pakaian terbaik, dan mendapat perhatian penuh dari keluarganya. Namun, ketika ia mendengar ajaran Nabi Muhammad ﷺ, hatinya tersentuh dan ia memilih untuk masuk Islam secara diam-diam. Keputusan ini menjadi awal perubahan besar dalam hidupnya, dari seorang pemuda yang hidup dalam kemewahan menjadi seorang yang siap berkorban demi keimanan.')">
+          Pemuda Kaya
+          yang Masuk Islam</div>
+        <div class="point"
+          onclick="openDetail('Setelah masuk Islam, Mus’ab bin Umair dimarahi keluarganya dan tidak lagi diberi harta maupun kenyamanan. Ia yang dulu hidup mewah harus hidup sederhana. Namun, ia tetap sabar dan teguh mempertahankan imannya, karena baginya keimanan lebih berharga daripada kemewahan.')">
+          Meninggalkan Kemewahan Demi Iman </div>
+        <div class="point"
+          onclick="openDetail('Mus’ab bin Umair termasuk salah satu orang yang pertama memeluk Islam dan menjadi sahabat setia Nabi Muhammad. Ia belajar langsung dari beliau tentang ajaran Islam dan selalu berusaha mengamalkannya dalam kehidupan sehari-hari. Sejak awal, Mus’ab menunjukkan keimanan yang kuat dan kesetiaan dalam mengikuti dakwah Rasulullah ﷺ')">
+          Sahabat Awal Rasulullah ﷺ</div>
+        <div class="point"
+          onclick="openDetail('Setelah masuk Islam, Mus’ab bin Umair mendapat ujian dari keluarganya, terutama ibunya. Ia dimarahi, dijauhkan, dan tidak lagi diberi harta maupun kenyamanan. Meskipun begitu, ia tetap sabar dan tidak meninggalkan keimanannya.')">
+          Ujian dari Keluarga</div>
+        <div class="point"
+          onclick="openDetail('Walaupun kehilangan harta, kenyamanan, dan dukungan keluarganya, Mus’ab bin Umair tetap kuat dalam imannya. Ia tidak goyah dan tidak kembali pada kehidupan lamanya. Ia percaya bahwa pertolongan Allah lebih berharga daripada segala kemewahan dunia.')">
+          Tetap Teguh dalam Keimanan</div>
+        <div class="point"
+          onclick="openDetail('Nabi Muhammad mengutus Mus’ab bin Umair ke Madinah untuk mengajarkan Islam kepada masyarakat di sana. Ia menjadi pendakwah pertama yang memperkenalkan Al-Qur’an, mengajarkan salat, dan membimbing orang-orang yang ingin masuk Islam. Berkat kesabaran dan kelembutannya, banyak penduduk Madinah mulai menerima ajaran Islam.')">
+          Utusan Dakwah ke Madinah</div>
+        <div class="point"
+          onclick="openDetail('Di Madinah, Mus’ab bin Umair berhasil menyebarkan ajaran Islam dengan cara yang lembut dan bijaksana. Ia mengajarkan Al-Qur’an dan membimbing masyarakat hingga banyak tokoh penting masuk Islam. Usahanya membuat Islam berkembang pesat dan mempersiapkan Madinah menjadi pusat dakwah setelah hijrah Nabi Muhammad.')">
+          Penyebar Islam Pertama di Madinah
+        </div>
+        <div class="point"
+          onclick="openDetail('Mus’ab bin Umair dikenal sebagai pribadi yang lembut, sabar, dan bijaksana. Ia menyampaikan ajaran Islam dengan kata-kata yang baik sehingga orang mudah memahami dan menerimanya. Sikapnya yang ramah membuat banyak orang tertarik untuk belajar Islam darinya.')">
+          Pribadi Lembut dan Sabar</div>
+        <div class="point"
+          onclick="openDetail('Dalam pertempuran, Mus’ab bin Umair dipercaya membawa bendera kaum Muslimin. Ia menjalankan tugas itu dengan penuh keberanian dan tanggung jawab, tetap berdiri teguh meskipun keadaan sangat sulit.')">
+          Pembawa Bendera di Perang Uhud</div>
+        <div class="point"
+          onclick="openDetail('Pada akhir hidupnya, Mus’ab bin Umair gugur sebagai syahid dalam Perang Uhud saat menjalankan tugasnya dengan penuh keberanian. Pengorbanannya menjadi teladan tentang keikhlasan, kesetiaan, dan cinta yang besar kepada Islam.')">
+          Syahid di Jalan Allah</div>
+        <div class="point"
+          onclick="openDetail('Hikmah yang bisa diambil dari kisah Mus’ab bin Umair adalah bahwa iman lebih berharga daripada harta dan kemewahan dunia. Ia mengajarkan kita untuk berani memilih kebenaran walaupun harus menghadapi ujian, termasuk kehilangan kenyamanan dan dukungan dari orang terdekat. Kesabaran, keikhlasan, dan pengorbanannya menunjukkan bahwa menyampaikan kebaikan harus dilakukan dengan sikap lembut dan penuh tanggung jawab. Selain itu, kesederhanaan dapat mendekatkan hati kepada Allah, dan setiap perjuangan di jalan kebaikan akan menjadi amal yang bernilai dan dikenang sepanjang masa.')">
+          Hikmah dari kisah Mus’ab bin Umair
+        </div>
+
+
+
+
+    </section>
+
+    <div id="detailPage" class="slide">
+      <div class="detail-box">
+        <div id="detailText">Isi</div>
+        <button class="back-btn" onclick="goSlide(1)">⬅ Kembali</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="soundBtn" class="sound-btn">🔇 Sound Off</div>
+
+  <script>
+
+    const slides = document.querySelectorAll(".slide");
+    let index = 0;
+
+    const music = document.getElementById("music");
+    const soundBtn = document.getElementById("soundBtn");
+
+    function goSlide(i) {
+      slides[index].classList.remove("active");
+      slides[index].classList.add("exit");
+
+      setTimeout(() => {
+        slides[index].classList.remove("exit");
+        index = i;
+        slides[index].classList.add("active");
+      }, 200);
+
+      if (i === 1) {
+        music.volume = .5;
+        music.play().then(() => {
+          soundBtn.innerText = "🔊 Sound On";
+        }).catch(() => { });
+      }
+    }
+
+    function openDetail(text) {
+      document.getElementById("detailText").innerText = text;
+      goSlide(2);
+    }
+
+    function toggleSound() {
+      if (music.paused) {
+        music.volume = .5;
+        music.play().then(() => {
+          soundBtn.innerText = "🔊 Sound On";
+        }).catch(() => { });
+      } else {
+        music.pause();
+        soundBtn.innerText = "🔇 Sound Off";
+      }
+    }
+
+    soundBtn.addEventListener("click", toggleSound);
+
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    const starCount = isMobile ? 35 : 70;
+    for (let i = 0; i < starCount; i++) {
+      let star = document.createElement("div");
+      star.className = "star";
+      star.style.left = Math.random() * 100 + "%";
+      star.style.top = Math.random() * 100 + "%";
+      star.style.animationDuration = (4 + Math.random() * 4) + "s";
+      document.body.appendChild(star);
+    }
+
+    setInterval(() => {
+      let s = document.createElement("div");
+      s.className = "shooting-star";
+      s.style.top = Math.random() * 40 + "%";
+      s.style.left = "-10%";
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 4000);
+    }, 2800);
+
+    const moon = document.querySelector(".moon");
+    let targetX = 0, targetY = 0, currentX = 0, currentY = 0;
+
+    document.addEventListener("mousemove", e => {
+      if (isMobile) return;
+      targetX = (window.innerWidth / 2 - e.clientX) / 60;
+      targetY = (window.innerHeight / 2 - e.clientY) / 60;
+    });
+
+    document.addEventListener("touchmove", e => {
+      if (!isMobile) return;
+      const touch = e.touches[0];
+      targetX = (window.innerWidth / 2 - touch.clientX) / 80;
+      targetY = (window.innerHeight / 2 - touch.clientY) / 80;
+    }, { passive: true });
+
+    function animateMoon() {
+      currentX += (targetX - currentX) * 0.08;
+      currentY += (targetY - currentY) * 0.08;
+      moon.style.transform = `translate(${currentX}px,${currentY}px)`;
+      requestAnimationFrame(animateMoon);
+    }
+    animateMoon();
+
+  </script>
+  <script>
+    function createShootingStar() {
+
+      const star = document.createElement("div");
+      star.className = "shooting-star";
+
+      // posisi acak atas layar
+      star.style.top = Math.random() * 40 + "%";
+      star.style.left = "-10%";
+
+      document.body.appendChild(star);
+
+      // hapus setelah animasi selesai
+      setTimeout(() => {
+        star.remove();
+      }, 3500);
+    }
+
+    // interval muncul
+    setInterval(createShootingStar, 2800);
+  </script>
+
+
+</body>
+
+</html>
